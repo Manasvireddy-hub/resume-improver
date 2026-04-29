@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/prana/OneDrive/Desktop/Full%20stack%20sprint/Register.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Login / Register</title>
+
+    <link rel="stylesheet" href="./Register_files/style.css">
+
+    <style>
+        /* Common input style */
+        .input-field {
+            width: 80%;
+            padding: 10px;
+            margin: 10px auto;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            display: block;
+        }
+
+        /* Password container */
+        .password-container {
+            position: relative;
+            width: 80%;
+            margin: auto;
+        }
+
+        .password-container input {
+                width: 100%;
+    padding: 10px;
+    margin: 10px auto;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    display: block;
+        }
+
+        .password-container span {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        /* Button styling */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-group button {
+            width: 80%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            background: #4facfe;
+            color: white;
+        }
+
+        .gmail-btn {
+            background: #db4437;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Welcome</h1>
+
+    <!-- ✅ FIXED Username -->
+    <input type="text" id="username" placeholder="Enter Username" class="input-field">
+
+    <!-- Password -->
+    <div class="password-container">
+        <input type="password" id="password" placeholder="Enter Password">
+        <span onclick="togglePassword()">👁</span>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+        <button onclick="handleAuth()" class="primary-btn">
+            Login
+        </button>
+
+        <button onclick="gmailLogin()" class="gmail-btn">
+            SignUp With Gmail
+        </button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script>
+function togglePassword() {
+    const passField = document.getElementById("password");
+    passField.type = passField.type === "password" ? "text" : "password";
+}
+
+function handleAuth() {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    if (user === "" || pass === "") {
+        document.getElementById("message").innerText =
+            "Please enter username and password";
+        return;
+    }
+
+    const storedUser = localStorage.getItem("username");
+    const storedPass = localStorage.getItem("password");
+
+    if (!storedUser) {
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+
+        document.getElementById("message").innerText =
+            "New user created! Redirecting...";
+
+        setTimeout(() => {
+            window.location.href = "Register.html";
+        }, 1000);
+    }
+    else if (user === storedUser && pass === storedPass) {
+        document.getElementById("message").innerText =
+            "Login successful! Redirecting...";
+
+        setTimeout(() => {
+            window.location.href = "Frontend.html";
+        }, 800);
+    }
+    else {
+        document.getElementById("message").innerText =
+            "Wrong credentials";
+    }
+}
+
+function gmailLogin() {
+    localStorage.setItem("username", "gmail_user");
+    localStorage.setItem("password", "gmail_auth");
+
+    document.getElementById("message").innerText =
+        "Signed in with Gmail (Demo)";
+
+    setTimeout(() => {
+        window.location.href = "Gmail.html";
+    }, 1000);
+}
+</script>
+
+
+</body></html>

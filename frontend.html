@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Improver</title>
+
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="frontend.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Improver</h1>
+
+    <input type="file" id="fileInput">
+    <br>
+
+    <button onclick="uploadFile()">Analyze</button>
+
+    <pre id="result"></pre>
+</div>
+
+<script>
+function analyzeResume() {
+    const fileInput = document.querySelector("input[type='file']");
+    const file = fileInput.files[0];
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    fetch("http://localhost:5000/api/analyze", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.blob()) // 👈 important
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Improved_Resume.pdf";
+        a.click();
+    })
+    .catch(err => console.log(err));
+}</script>
+
+</body>
+</html>

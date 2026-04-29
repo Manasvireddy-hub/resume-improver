@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign up with Gmail</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .input-field {
+            width: 80%;
+            padding: 10px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .password-container {
+            position: relative;
+            width: 80%;
+            margin: auto;
+        }
+
+        .password-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .password-container span {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 style="color:#db4437;">Gmail Sign Up</h1>
+
+    <input type="text" id="name" placeholder="Full Name" class="input-field">
+    <input type="email" id="email" placeholder="Email (Gmail)" class="input-field">
+
+    <!-- Password -->
+    <div class="password-container">
+        <input type="password" id="password" placeholder="Create Password">
+        <span onclick="togglePassword('password')">👁</span>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="password-container">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password">
+        <span onclick="togglePassword('confirmPassword')">👁</span>
+    </div>
+
+    <button onclick="signup()">Sign Up with Gmail</button>
+    <button onclick="goBack()" class="secondary">Back</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+// 👁 Toggle Password
+function togglePassword(id) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+// ✅ Signup Logic
+function signup() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pass = document.getElementById("password").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+
+    // Check empty
+    if (name === "" || email === "" || pass === "" || confirmPass === "") {
+        document.getElementById("message").innerText =
+            "Please fill all fields";
+        return;
+    }
+
+    // Gmail validation
+    if (!email.endsWith("@gmail.com")) {
+        document.getElementById("message").innerText =
+            "Please use a valid Gmail address";
+        return;
+    }
+
+    // Password match validation ✅
+    if (pass !== confirmPass) {
+        document.getElementById("message").innerText =
+            "Passwords do not match";
+        return;
+    }
+
+    // Save user
+    localStorage.setItem("username", email);
+    localStorage.setItem("password", pass);
+
+    document.getElementById("message").innerText =
+        "Gmail account registered successfully!";
+
+    setTimeout(() => {
+        window.location.href = "Frontend.html";
+    }, 1000);
+}
+
+// 🔙 Back
+function goBack() {
+    window.location.href = "Register.html";
+}
+</script>
+
+</body>
+</html>

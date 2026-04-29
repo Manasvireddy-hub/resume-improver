@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Result</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .result-box {
+            width: 90%;
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4facfe;
+        }
+
+        .box {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-group button {
+            margin: 10px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #777;
+            color: white;
+        }
+
+        .download-btn {
+            background: #4facfe;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <h1>📄 Resume Analysis Result</h1>
+
+    <!-- Score -->
+    <div class="section">
+        <h2>Score</h2>
+        <div class="score" id="score">85 / 100</div>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="section">
+        <h2>Suggestions</h2>
+        <div class="box" id="suggestions">
+Improve formatting, add more action verbs, include measurable achievements.
+        </div>
+    </div>
+
+    <!-- ATS Keywords -->
+    <div class="section">
+        <h2>ATS Keywords</h2>
+        <div class="box" id="keywords">
+Java, Spring Boot, REST API, SQL, Problem Solving
+        </div>
+    </div>
+
+    <!-- Improved Resume -->
+    <div class="section">
+        <h2>Improved Resume</h2>
+        <div class="box" id="improved">
+[Improved resume content will appear here...]
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+        <button class="back-btn" onclick="goBack()">Back</button>
+        <button class="download-btn" onclick="downloadResult()">Download</button>
+    </div>
+
+</div>
+
+<script>
+// 🔙 Back
+function goBack() {
+    window.location.href = "Frontend.html";
+}
+
+// 📥 Download result as text file
+function downloadResult() {
+    const content =
+        "Score:\n" + document.getElementById("score").innerText + "\n\n" +
+        "Suggestions:\n" + document.getElementById("suggestions").innerText + "\n\n" +
+        "ATS Keywords:\n" + document.getElementById("keywords").innerText + "\n\n" +
+        "Improved Resume:\n" + document.getElementById("improved").innerText;
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "resume_result.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Improver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Improver</h1>
+
+    <input type="file" id="fileInput">
+    <br>
+
+    <button onclick="uploadFile()">Analyze</button>
+    <button onclick="goHome()" style="background:#777;">Home</button>
+
+    <pre id="result"></pre>
+</div>
+
+<script>
+function uploadFile() {
+    const file = document.getElementById("fileInput").files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    document.getElementById("result").innerText = "Analyzing...";
+
+    fetch("http://localhost:8080/api/resume/analyze", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("result").innerText = data;
+    })
+    .catch(err => {
+        document.getElementById("result").innerText = "Error occurred";
+    });
+}
+
+function goHome() {
+    window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>
